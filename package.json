@@ -1,0 +1,43 @@
+{
+  "name": "codex-vision-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for vision analysis through ChatGPT/Codex OAuth credentials",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "codex-vision-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && node -e \"if (process.platform !== 'win32') require('node:fs').chmodSync('dist/index.js', 0o755)\"",
+    "check": "tsc --noEmit",
+    "prepack": "npm run build",
+    "start": "node dist/index.js",
+    "smoke": "node dist/index.js --smoke"
+  },
+  "keywords": [
+    "codex",
+    "mcp",
+    "vision",
+    "oauth"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.1",
+    "typescript": "^5.9.2"
+  }
+}
